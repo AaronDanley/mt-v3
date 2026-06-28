@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Movies List - Track Your Watched Films</title>
+    <title>TrackIt - Track Your Watched Films</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -22,15 +25,14 @@
                         <line x1="17" y1="17" x2="22" y2="17"></line>
                         <line x1="17" y1="7" x2="22" y2="7"></line>
                     </svg>
-                    <h1>My Movies List</h1>
+                    <h1>TrackIt</h1>
                 </div>
-                <button class="btn btn-primary" id="addMovieBtn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="12" y1="5" x2="12" y2="19"></line>
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                    </svg>
-                    Add Movie
-                </button>
+                <nav class="header-nav">
+                    <a href="#" class="nav-link">Movies</a>
+                    <a href="#" class="nav-link">TV Shows</a>
+                    <a href="#" class="nav-link">Watched Lists</a>
+                </nav>
+                <button class="btn btn-secondary" id="loginBtn">Log In</button>
             </div>
         </header>
 
@@ -44,18 +46,66 @@
                         <button class="close-btn" id="closeModal">&times;</button>
                     </div>
                     <div class="modal-body">
-                        <div class="search-container">
-                            <input 
-                                type="text" 
-                                id="searchInput" 
-                                placeholder="Enter movie title..." 
-                                class="search-input"
-                            >
-                            <button class="btn btn-search" id="searchBtn">Search</button>
+                        <div class="search-wrapper">
+                            <div class="search-container">
+                                <input 
+                                    type="text" 
+                                    id="searchInput" 
+                                    placeholder="Enter movie title..." 
+                                    class="search-input"
+                                >
+                                <button class="btn btn-search" id="searchBtn">Search</button>
+                            </div>
+                            <div class="search-results" id="searchResults"></div>
                         </div>
-                        <div class="search-results" id="searchResults"></div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Movies Grid Title -->
+            <h1 class="section-title">Watched Movies</h1>
+
+            <!-- Sort By & Genre Filter -->
+            <div class="filter-sort-container">
+                <!-- Sort By -->
+                <div class="sort-container">
+                    <label class="sort-label">Sort By:</label>
+                    <div class="sort-dropdown-wrapper">
+                        <button id="sortDropdownBtn" class="sort-dropdown-btn">A-Z</button>
+                        <div id="sortDropdownMenu" class="sort-dropdown-menu" hidden>
+                            <div id="sortOptionsList" class="sort-options-list"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Genre Filter -->
+                <div class="genre-filter-container">
+                    <div class="genre-dropdown-wrapper">
+                        <button id="genreDropdownBtn" class="genre-dropdown-btn">Select Genres</button>
+                        <div id="genreDropdownMenu" class="genre-dropdown-menu" hidden>
+                            <div id="genreOptionsList" class="genre-options-list"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Rating Filter -->
+                <div class="rating-filter-container">
+                    <div class="rating-dropdown-wrapper">
+                        <button id="ratingDropdownBtn" class="rating-dropdown-btn">IMDb Rating</button>
+                        <div id="ratingDropdownMenu" class="rating-dropdown-menu" hidden>
+                            <div id="ratingOptionsList" class="rating-options-list"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Clear Filters -->
+                <a href="#" id="clearFiltersLink" class="clear-filters-link">Clear Filters</a>
+                <!-- Add Movie Button -->
+                <button class="btn btn-primary" id="addMovieBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-plus">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M12 5l0 14" />
+                        <path d="M5 12l14 0" />
+                    </svg>
+                    Add Movie
+                </button>
             </div>
 
             <!-- Movies Grid -->
